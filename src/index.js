@@ -19,6 +19,13 @@ export class Lobby extends DurableObject {
       p.server.send(JSON.stringify(names));
       }
       })
+    server.addEventListener("message", e => {
+    const msg = JSON.parse(e.data);
+    const invitee = this.players.get(msg.to);
+     if (invitee) {
+      invitee.server.send(JSON.stringify({ invite: name, id }));
+      }
+    });
     const names = [...this.players.keys()];
     for (const p of this.players.values()) {
     p.server.send(JSON.stringify(names));
