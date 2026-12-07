@@ -2,7 +2,10 @@
 import { DurableObject } from "cloudflare:workers";
 export class Lobby extends DurableObject {
   async fetch(request, env) {
-    return new Response("lobby here");
+    const pair = new WebSocketPair();
+    const [client, server] = Object.values(pair);
+    server.accept();
+    return new Response(null, { status: 101, webSocket: client });
   }
 }
 export default {
