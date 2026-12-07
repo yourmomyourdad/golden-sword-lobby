@@ -8,6 +8,13 @@ export class Lobby extends DurableObject {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept();
+    const name = new URL(request.url).searchParams.get("name");
+    const id = new URL(request.url).searchParams.get("id")
+    this.players.set(name, { id, server })
+    const names = [...this.players.keys()];
+    for (const p of this.players.values()) {
+    p.server.send(JSON.stringify(names));
+    }
     return new Response(null, { status: 101, webSocket: client });
   }
 }
