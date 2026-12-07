@@ -9,6 +9,6 @@ export default {
   async fetch(request, env) {
    const id = env.LOBBY.idFromName("main");
     const stub = env.LOBBY.get(id);
-    return stub.fetch(request
+    return stub.fetch(request)
   }
 }
