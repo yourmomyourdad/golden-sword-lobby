@@ -1,6 +1,9 @@
-
 import { DurableObject } from "cloudflare:workers";
 export class Lobby extends DurableObject {
+  constructor(ctx, env) {
+  super(ctx, env);
+  this.players = new Map();
+}
   async fetch(request, env) {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
