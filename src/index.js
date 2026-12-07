@@ -11,6 +11,14 @@ export class Lobby extends DurableObject {
     const name = new URL(request.url).searchParams.get("name");
     const id = new URL(request.url).searchParams.get("id")
     this.players.set(name, { id, server })
+    server.addEventListener("close", () => 
+      { 
+      this.players.delete(name);
+      const names = [...this.players.keys()];
+      for (const p of this.players.values()) {
+      p.server.send(JSON.stringify(names));
+      }
+      })
     const names = [...this.players.keys()];
     for (const p of this.players.values()) {
     p.server.send(JSON.stringify(names));
