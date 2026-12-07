@@ -15,8 +15,8 @@ export class Lobby extends DurableObject {
       { 
       this.players.delete(name);
       const names = [...this.players.keys()];
-      for (const p of this.players.values()) {
-      p.server.send(JSON.stringify(names));
+      for (const [pname, p] of this.players.entries()){
+      p.server.send(JSON.stringify(names.filter(n => n !== pname)));
       }
       })
     server.addEventListener("message", e => {
@@ -27,9 +27,9 @@ export class Lobby extends DurableObject {
       }
     });
     const names = [...this.players.keys()];
-    for (const p of this.players.values()) {
-    p.server.send(JSON.stringify(names));
-    }
+    for (const [pname, p] of this.players.entries()){
+      p.server.send(JSON.stringify(names.filter(n => n !== pname)));
+      }
     return new Response(null, { status: 101, webSocket: client });
   }
 }
